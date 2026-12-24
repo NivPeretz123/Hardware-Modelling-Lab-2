@@ -24,19 +24,14 @@ void top(
 	static TOP_TYPE	x1_w, x2_w;
 	static logic1 valid_w;
 	
-	samp_arr(
-		// to do
-	);
+	samp_arr(rst_i, clk_i, ena_i, x_i,&x1_w, &x2_w);
 	
-	series_cond(
-		// to do
-	);
+	series_cond(&x1_w, &x2_w, detecode_i, coef1_i, coef2_i, &valid_w);
 	
-	series_cnt(
-		// to do
-	);
-	
-	// to do
+	series_cnt(rst_i, clk_i, ena_i, &valid_w, len_i, detect_o);
+
+	*x1_o = x1_w;
+	*x2_o = x2_w;
 
 }
 
