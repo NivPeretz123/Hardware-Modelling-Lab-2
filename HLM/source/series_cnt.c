@@ -19,10 +19,34 @@ void series_cnt(
   logic1*     		detect_o
 )
 {
-  static logic1 detect_q;
+	static logic1 detect_q;
 	static uint8_t cnt_v;
 
-  // to do
-	
+  if(rst_i->sig) {
+    logic1_rst(&detect_q);
+    cnt_v = 0;
+  }
+  else if (clk_i->sig){
+    if (ena_i->sig)
+    {
+      if ((len_i->sig > 0) && (cnt_v == len_i->sig)){
+        detect_q.sig = 1;
+      }
+      else{
+        detect_q.sig = 0;
+      }
+      
+      if (valid_i->sig){
+        if (cnt_v < len_i->sig){
+          cnt_v++;
+        }
+      }
+      else{
+        cnt_v = 0;
+      }
+    }
+  }
+
+  detect_o->sig = detect_q.sig;
 }
 
