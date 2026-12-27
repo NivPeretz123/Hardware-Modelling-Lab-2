@@ -22,7 +22,18 @@ void samp_arr(
 	static TOP_TYPE x1_q, x2_q;
 	
 
-	// to do
+	if (clk_i->sig) {
+		if (rst_i->sig) {
+			TOP_RST(&x1_q);
+			TOP_RST(&x2_q);
+		}
+		else if (ena_i->sig) {
+			x1_q.sig = x_i->prev;
+			x2_q.sig = x1_q.prev;
+		}
+	}
+	*x1_o = x1_q;
+	*x2_o = x2_q;
   
 
 	TOP_SYNC(&x1_q);
