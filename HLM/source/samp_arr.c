@@ -12,7 +12,7 @@ void samp_arr(
 	const logic1*    	rst_i,
 	const logic1*    	clk_i,
 	const logic1*    	ena_i,
-  const TOP_TYPE*		x_i,
+    const TOP_TYPE*		x_i,
 	
 	//Output
   TOP_TYPE*     		x1_o,
