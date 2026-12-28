@@ -30,9 +30,8 @@ void top(
 	
 	series_cnt(rst_i, clk_i, ena_i, &valid_w, len_i, detect_o);
 
-	*x1_o = x1_w;
-	*x2_o = x2_w;
-
+	x1_o->sig = x1_w.sig;
+	x2_o->sig = x2_w.sig;
 }
 
 
