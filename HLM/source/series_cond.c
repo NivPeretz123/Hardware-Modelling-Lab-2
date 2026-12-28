@@ -22,16 +22,38 @@ void series_cond(
 	uint32_t lhsc_v, rhsc_v, diff_v;	// lhsc=left-hand side condition, rhsc=right-hand side condition
 	logic1 valid_w; 
 
-  switch(detecode_i->sig){
+	switch(detecode_i->sig){
+	case 0:
+		lhsc_v = x1_i->sig;
+		rhsc_v = x2_i->sig + (int8_t)coef1_i->sig;
+		break;
+
+	case 1:
+		lhsc_v = x1_i->sig;
+		rhsc_v = ABS_8BIT(coef2_i->sig) * x2_i->sig;
+		break;
+
+	case 2:
+		lhsc_v = x1_i->sig;
+		rhsc_v = ABS_8BIT(coef2_i->sig) * x2_i->sig + (int8_t)coef1_i->sig;
+		break;
 	
-		// to do
-		
+	default:
+		/* when the detectcode is invalid, write |rhsc_v - lhsc_v| > TOLERANCE to unset the valid line */
+		lhsc_v = 0;
+		rhsc_v = TOLERANCE + 1;
+		break;
+	}
+
+	/* if the result is negative - truncate to 0 (as answered in the FAQ file in the moodle) */
+	if (rhsc_v & (1U << 31)) {
+		rhsc_v = 0;
 	}
 	
 	diff_v = (lhsc_v > rhsc_v) ? lhsc_v - rhsc_v : rhsc_v - lhsc_v;
 	valid_w.sig = (diff_v <= TOLERANCE);
 	
-	// to do
-
+	/* set the output line */
+	valid_o->sig = valid_w.sig;
 }
 
