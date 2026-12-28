@@ -7,7 +7,7 @@
 
 #define RST_DURATION 			2
 
-const char* list_file_path = "C:\\TestPrograms\\CLion\\output\\list.txt";
+const char* list_file_path = "..\\output\\list.txt";
 
 int main() {
 
@@ -86,6 +86,12 @@ int main() {
 					coef1_i.sig = 1;
 					coef2_i.sig = 2;
 					break;
+				case 30:
+					detecode_i.sig = 0;
+					len_i.sig = 1;
+					coef1_i.sig = 0x9C;	// 0xFF9C = -100
+					coef2_i.sig = 32;
+					break;
 				case 65:
 					detecode_i.sig = 2;
 					len_i.sig = 1;
@@ -95,8 +101,8 @@ int main() {
 				case 75:
 					detecode_i.sig = 0;
 					len_i.sig = 2;
-					coef1_i.sig = 0xE8;		// 0xFFE8 = -24
-					coef2_i.sig = 0xE0;		// 0xFFE8 = -32
+					coef1_i.sig = 0xA6;		// 0xFFA6 = -90
+					coef2_i.sig = 0xE0;		// 0xFFE0 = -32
 					break;
 				default: 
 					break;	

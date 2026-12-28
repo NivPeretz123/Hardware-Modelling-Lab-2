@@ -9,51 +9,50 @@
 
 void series_cond(
 	//Input
-  TOP_TYPE*					x1_i,
-  TOP_TYPE*					x2_i,
+	TOP_TYPE*					x1_i,
+	TOP_TYPE*					x2_i,
 	const logic8*			detecode_i,
 	const logic8*			coef1_i,
 	const logic8*			coef2_i,
 	
 	//Output
-  logic1*						valid_o
+	logic1*						valid_o
 )
 {
-	uint32_t lhsc_v, rhsc_v, diff_v;	// lhsc=left-hand side condition, rhsc=right-hand side condition
-	logic1 valid_w; 
+	uint32_t lhsc_v, rhsc_v, diff_v; // lhsc=left-hand side condition, rhsc=right-hand side condition
+	logic1 valid_w;
 
-	switch(detecode_i->sig){
-	case 0:
-		lhsc_v = x1_i->sig;
-		rhsc_v = x2_i->sig + (int8_t)coef1_i->sig;
-		break;
+	switch (detecode_i->sig) {
+		case 0:
+			lhsc_v = x1_i->sig;
+			rhsc_v = x2_i->sig + (int8_t) coef1_i->sig;
+			break;
 
-	case 1:
-		lhsc_v = x1_i->sig;
-		rhsc_v = ABS_8BIT(coef2_i->sig) * x2_i->sig;
-		break;
+		case 1:
+			lhsc_v = x1_i->sig;
+			rhsc_v = ABS_8BIT(coef2_i->sig) * x2_i->sig;
+			break;
 
-	case 2:
-		lhsc_v = x1_i->sig;
-		rhsc_v = ABS_8BIT(coef2_i->sig) * x2_i->sig + (int8_t)coef1_i->sig;
-		break;
-	
-	default:
-		/* when the detectcode is invalid, write |rhsc_v - lhsc_v| > TOLERANCE to unset the valid line */
-		lhsc_v = 0;
-		rhsc_v = TOLERANCE + 1;
-		break;
+		case 2:
+			lhsc_v = x1_i->sig;
+			rhsc_v = ABS_8BIT(coef2_i->sig) * x2_i->sig + (int8_t) coef1_i->sig;
+			break;
+
+		default:
+			/* when the detectcode is invalid, write |rhsc_v - lhsc_v| > TOLERANCE to unset the valid line */
+			lhsc_v = 0;
+			rhsc_v = TOLERANCE + 1;
+			break;
 	}
 
 	/* if the result is negative - truncate to 0 (as answered in the FAQ file in the moodle) */
 	if (rhsc_v & (1U << 31)) {
 		rhsc_v = 0;
 	}
-	
+
 	diff_v = (lhsc_v > rhsc_v) ? lhsc_v - rhsc_v : rhsc_v - lhsc_v;
 	valid_w.sig = (diff_v <= TOLERANCE);
-	
+
 	/* set the output line */
 	valid_o->sig = valid_w.sig;
 }
-

@@ -8,36 +8,36 @@
 
 
 void samp_arr(
-  //Input
-  const logic1*      rst_i,
-  const logic1*      clk_i,
-  const logic1*      ena_i,
-  const TOP_TYPE*    x_i,
-  
-  //Output
-  TOP_TYPE*         x1_o,
-  TOP_TYPE*         x2_o
+	//Input
+	const logic1*      rst_i,
+	const logic1*      clk_i,
+	const logic1*      ena_i,
+	const TOP_TYPE*    x_i,
+	
+	//Output
+	TOP_TYPE*         x1_o,
+	TOP_TYPE*         x2_o
 )
 {
-  static TOP_TYPE x1_q, x2_q;
+	static TOP_TYPE x1_q, x2_q;
 
-  /* Asynchronous reset, independent of clk and ena */
-  if (rst_i->sig) {
-    TOP_RST(&x1_q);
-    TOP_RST(&x2_q);
-  }
-  else if (clk_i->sig) {
-    /* Synchronous enable: sample previous-cycle values */
-    if (ena_i->sig) {
-      x1_q.sig = x_i->prev;
-      x2_q.sig = x1_q.prev;
-    }
-  }
+	/* Asynchronous reset, independent of clk and ena */
+	if (rst_i->sig) {
+		TOP_RST(&x1_q);
+		TOP_RST(&x2_q);
+	}
+	else if (clk_i->sig) {
+		/* Synchronous enable: sample previous-cycle values */
+		if (ena_i->sig) {
+			x1_q.sig = x_i->prev;
+			x2_q.sig = x1_q.prev;
+		}
+	}
 
-  /* Drive output ports from current register values */
-  x1_o->sig = x1_q.sig;
-  x2_o->sig = x2_q.sig;
+	/* Drive output ports from current register values */
+	x1_o->sig = x1_q.sig;
+	x2_o->sig = x2_q.sig;
 
-  TOP_SYNC(&x1_q);
-  TOP_SYNC(&x2_q);
+	TOP_SYNC(&x1_q);
+	TOP_SYNC(&x2_q);
 }
