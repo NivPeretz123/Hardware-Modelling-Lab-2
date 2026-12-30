@@ -32,4 +32,7 @@ void top(
 
 	x1_o->sig = x1_w.sig;
 	x2_o->sig = x2_w.sig;
+
+	TOP_SYNC(&x1_w);
+	TOP_SYNC(&x2_w);
 }

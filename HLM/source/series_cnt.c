@@ -29,13 +29,6 @@ void series_cnt(
 	} else if (clk_i->sig) {
 		/* Sync enable */
 		if (ena_i->sig) {
-			/* Set detect line - only if reach the len and len!=0 */
-			if ((len_i->sig > 0) && (cnt_v == len_i->sig)) {
-				detect_q.sig = 1;
-			} else {
-				detect_q.sig = 0;
-			}
-
 			/* Update the counter - Up if the valid is on (and len have not reached), or to 0 otherwised */
 			if (valid_i->sig) {
 				/* Do not pass the len_i to avoid overflow in the cnt_v variable */
@@ -44,6 +37,14 @@ void series_cnt(
 				}
 			} else {
 				cnt_v = 0;
+			}
+			
+			/* Set detect line - only if reach the len and len!=0
+			   Check count >= len consider the case that the len became shorter on the fly */
+			if ((len_i->sig > 0) && (cnt_v >= len_i->sig)) {
+				detect_q.sig = 1;
+			} else {
+				detect_q.sig = 0;
 			}
 		}
 	}

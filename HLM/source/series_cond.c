@@ -24,18 +24,18 @@ void series_cond(
 
 	switch (detecode_i->sig) {
 		case 0:
-			lhsc_v = x1_i->sig;
-			rhsc_v = x2_i->sig + (int8_t) coef1_i->sig;
+			lhsc_v = x1_i->prev;
+			rhsc_v = x2_i->prev + (int8_t) coef1_i->sig;
 			break;
 
 		case 1:
-			lhsc_v = x1_i->sig;
-			rhsc_v = ABS_8BIT(coef2_i->sig) * x2_i->sig;
+			lhsc_v = x1_i->prev;
+			rhsc_v = ABS_8BIT(coef2_i->sig) * x2_i->prev;
 			break;
 
 		case 2:
-			lhsc_v = x1_i->sig;
-			rhsc_v = ABS_8BIT(coef2_i->sig) * x2_i->sig + (int8_t) coef1_i->sig;
+			lhsc_v = x1_i->prev;
+			rhsc_v = ABS_8BIT(coef2_i->sig) * x2_i->prev + (int8_t) coef1_i->sig;
 			break;
 
 		default:
@@ -46,7 +46,7 @@ void series_cond(
 	}
 
 	/* if the result is negative - truncate to 0 (as answered in the FAQ file in the moodle) */
-	if (rhsc_v & (1U << 31)) {
+	if (rhsc_v & (1U << (TOP_WIDTH - 1))) {
 		rhsc_v = 0;
 	}
 
