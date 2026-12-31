@@ -16,6 +16,7 @@ void top(
 	const logic8*			len_i,		// maximum series length is 255
 	
 	//Output
+	TOP_TYPE*    			x_tag_min_o,
 	logic1*             	detect_o,
 	TOP_TYPE*    			x1_o,
 	TOP_TYPE*    			x2_o
@@ -26,7 +27,7 @@ void top(
 
 	samp_arr(rst_i, clk_i, ena_i, x_i, &x1_w, &x2_w);
 
-	series_cond(&x1_w, &x2_w, detecode_i, coef1_i, coef2_i, &valid_w);
+	series_cond(rst_i, &x1_w, &x2_w, detecode_i, coef1_i, coef2_i, x_tag_min_o, &valid_w);
 
 	series_cnt(rst_i, clk_i, ena_i, &valid_w, len_i, detect_o);
 

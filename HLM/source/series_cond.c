@@ -6,17 +6,20 @@
 #include "../header/generic.h"
 #endif
 
+#include "nonzero_min.c"
 
 void series_cond(
 	//Input
-	TOP_TYPE*					x1_i,
-	TOP_TYPE*					x2_i,
+	const logic1*			rst_i,
+	TOP_TYPE*				x1_i,
+	TOP_TYPE*				x2_i,
 	const logic8*			detecode_i,
 	const logic8*			coef1_i,
 	const logic8*			coef2_i,
-	
+
 	//Output
-	logic1*						valid_o
+	TOP_TYPE*				x_tag_min_o,
+	logic1*					valid_o
 )
 {
 	uint32_t lhsc_v, rhsc_v, diff_v; // lhsc=left-hand side condition, rhsc=right-hand side condition
@@ -55,4 +58,7 @@ void series_cond(
 
 	/* set the output line */
 	valid_o->sig = valid_w.sig;
+	valid_o->sig = valid_w.sig;
+
+	nonzero_min(x1_i, x2_i, rst_i, x_tag_min_o);
 }

@@ -7,7 +7,7 @@
 
 #define RST_DURATION 			2
 
-const char* list_file_path = "..\\output\\list.txt";
+const char* list_file_path = "C:\\TestPrograms\\CLion\\output\\list.txt";
 
 int main() {
 
@@ -25,7 +25,7 @@ int main() {
     TOP_TYPE	x_i;
 		logic8		detecode_i,coef1_i,coef2_i,len_i; // max(len_i)=255
 		logic1    detect_o;
-		TOP_TYPE	x1_o, x2_o;
+		TOP_TYPE	xderv_min_o, x1_o, x2_o;
 		uint32_t clk_cycle;
     
 		
@@ -39,6 +39,7 @@ int main() {
       "coef1_i",
       "coef2_i",
       "len_i",
+			"xderv_min_o",
       "detect_o",
 			"x1_o",
 			"x2_o"
@@ -54,6 +55,7 @@ int main() {
       {0, 8, HEX_FORMAT},						// coef1_i
       {0, 8, HEX_FORMAT},						// coef2_i
       {0, 8, DEC_FORMAT},						// len_i
+			{0, TOP_WIDTH, HEX_FORMAT},		// xderv_min_o
 			{0, BIT, BIN_FORMAT},					// detect_o
 			{0, TOP_WIDTH, HEX_FORMAT},		// x1_o
 			{0, TOP_WIDTH, HEX_FORMAT}		// x2_o
@@ -80,23 +82,35 @@ int main() {
 					coef1_i.sig = 24;
 					coef2_i.sig = 32;
 					break;
-				case 25:
+				case 10:
 					detecode_i.sig = 1;
 					len_i.sig = 1;
 					coef1_i.sig = 1;
 					coef2_i.sig = 2;
 					break;
-				case 65:
+				case 15:
+					detecode_i.sig = 3;
+					len_i.sig = 1;
+					coef1_i.sig = 110;
+					coef2_i.sig = 1;
+					break;
+				case 25:
+					detecode_i.sig = 0;
+					len_i.sig = 1;
+					coef1_i.sig = 5;
+					coef2_i.sig = 0xE0;		// 0xE0 = -32
+					break;
+				case 50:
 					detecode_i.sig = 2;
 					len_i.sig = 1;
 					coef1_i.sig = 2;
 					coef2_i.sig = 1;
 					break;
-				case 75:
+				case 55:
 					detecode_i.sig = 0;
 					len_i.sig = 2;
-					coef1_i.sig = 0xE8;		// 0xFFE8 = -24
-					coef2_i.sig = 0xE0;		// 0xFFE8 = -32
+					coef1_i.sig = 24;
+					coef2_i.sig = 4;
 					break;
 				default: 
 					break;	
@@ -111,6 +125,7 @@ int main() {
         &coef1_i,
         &coef2_i,
         &len_i,
+				&xderv_min_o,
         &detect_o,
 				&x1_o,
 				&x2_o
@@ -128,6 +143,7 @@ int main() {
       tb_sig[k++][0] = coef1_i.sig;
       tb_sig[k++][0] = coef2_i.sig;
       tb_sig[k++][0] = len_i.sig;
+			tb_sig[k++][0] = xderv_min_o.sig;
       tb_sig[k++][0] = detect_o.sig;
 			tb_sig[k++][0] = x1_o.sig;
 			tb_sig[k++][0] = x2_o.sig;

@@ -5,7 +5,7 @@
 /*******************************************************************************
                   Generic constants of the Testbench
 *******************************************************************************/
-#define TB_SIG_NUM        11            // the total testbench signals number
+#define TB_SIG_NUM        12            // the total testbench signals number
 #define TB_SERIES_TYPE    uint16_t     // the type of the system's input series
 /*******************************************************************************
                    Generic constants of the Top-level module 
@@ -17,7 +17,7 @@
 #define TOP_RST       			logic16_rst
 #define TOP_SYNC       			logic16_sync
 
-#define TOLERANCE						8
+#define TOLERANCE						6
 #define BIT 								1
 
 #endif // GENERIC_H
